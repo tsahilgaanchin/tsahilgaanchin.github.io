@@ -82,6 +82,7 @@ html, body { margin:0; padding:16px; background:#DCE0E6; font-family:-apple-syst
   .estop-cap { cursor:pointer; }
   [data-selectorcycle] { cursor:pointer; }
   [data-invspeed] { cursor:pointer; }
+  [data-invrun] { cursor:pointer; }
   .estop-alert-ring { animation:csimShortFlash .6s ease-in-out infinite; }
   .timer-hand { animation:csimTimerSpin 1.6s linear infinite; transform-origin:75px 88px; }
   @keyframes csimTimerSpin { to { transform:rotate(360deg); } }

@@ -82,6 +82,17 @@
       }
       return;
     }
+    const invRunEl = e.target.closest('[data-invrun]');
+    if(invRunEl){
+      e.stopPropagation();
+      const c = comps.find(x=>x.id===invRunEl.getAttribute('data-invrun'));
+      if(c){
+        if(invRunEl.getAttribute('data-act')==='run'){ c.localRun = true; c.stopped = false; }
+        else { c.localRun = false; c.stopped = true; }
+        render();
+      }
+      return;
+    }
     const badgeEl = e.target.closest('[data-delete]');
     if(badgeEl){
       e.stopPropagation();

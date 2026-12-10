@@ -101,9 +101,7 @@
         if(!!plcLatch[c.id] !== q){ plcLatch[c.id] = q; changed = true; }
       });
       comps.filter(c=>c.type==='inverter').forEach(c=>{
-        const fwd = live.has(`${c.id}:FWD`);
-        const rev = live.has(`${c.id}:REV`);
-        const state = fwd ? 'fwd' : rev ? 'rev' : null;
+        const state = (c.localRun && !c.stopped) ? 'fwd' : null;
         if((inverterRun[c.id]||null) !== state){ inverterRun[c.id] = state; changed = true; }
       });
       if(!changed) break;
