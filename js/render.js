@@ -255,18 +255,41 @@
     const run = inverterRun[c.id];
     const fwdOn = running && run==='fwd';
     const revOn = running && run==='rev';
+    const runOn = fwdOn || revOn;
     const speed = c.speedPct || 50;
+    const hz = ((speed/100)*50).toFixed(1);
+    const knobAngle = -90 + (speed-25)/75*180;
     const terms = TERMINAL_DEFS.inverter.map(t=>terminalSVG(c,t)).join('');
     return `<g class="comp" data-comp="${c.id}" transform="translate(${c.x},${c.y})">
-      <rect x="0" y="40" width="140" height="140" rx="8" fill="url(#gradBody)" stroke="${run?'#22C55E':'#0a0b0d'}" stroke-width="2" filter="url(#csimShadow)" data-comp="${c.id}"/>
-      <text x="70" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="#E5E7EB">Inverter (VFD)</text>
-      <circle cx="20" cy="75" r="5" fill="${fwdOn?'#22C55E':'#374151'}"/><text x="32" y="79" font-size="7" fill="#9CA3AF">FWD</text>
-      <circle cx="90" cy="75" r="5" fill="${revOn?'#F5A623':'#374151'}"/><text x="102" y="79" font-size="7" fill="#9CA3AF">REV</text>
-      <rect x="15" y="118" width="110" height="10" rx="5" fill="#1E293B"/>
-      <rect x="15" y="118" width="${110*speed/100}" height="10" rx="5" fill="${run?'url(#gradSelector)':'#4B5563'}"/>
-      <circle cx="140" cy="128" r="18" fill="transparent" data-invspeed="${c.id}" data-dir="down"/>
-      <circle cx="0" cy="128" r="18" fill="transparent" data-invspeed="${c.id}" data-dir="up"/>
-      <text x="70" y="152" text-anchor="middle" font-size="8" font-weight="700" fill="#F5A623">${speed} Hz%</text>
+      <rect x="25" y="15" width="190" height="330" rx="6" fill="#111111" data-comp="${c.id}"/>
+      <path d="M 25 25 L 215 25 M 25 35 L 215 35 M 25 45 L 215 45 M 25 315 L 215 315 M 25 325 L 215 325 M 25 335 L 215 335" stroke="#333333" stroke-width="3"/>
+      <rect x="30" y="30" width="180" height="300" rx="8" fill="url(#invBodyBase)" filter="url(#invShadow)" data-comp="${c.id}"/>
+      <rect x="31" y="31" width="178" height="298" rx="7" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.12"/>
+      <text x="120" y="10" text-anchor="middle" font-size="9" font-weight="700" fill="#9CA3AF">Inverter (VFD)</text>
+      <rect x="45" y="45" width="150" height="70" rx="6" fill="#15171c" stroke="#2a2e33" stroke-width="2"/>
+      <rect x="55" y="55" width="130" height="35" rx="4" fill="url(#invScreenGlass)"/>
+      <text x="175" y="81" font-family="'Courier New',monospace" font-size="24" font-weight="bold" fill="${runOn?'#00ff66':'#1f5c37'}" text-anchor="end" letter-spacing="2">${hz}</text>
+      <text x="181" y="70" font-size="10" font-weight="bold" fill="${runOn?'#00ff66':'#1f5c37'}">Hz</text>
+      <circle cx="65" cy="102" r="3" fill="${runOn?'#00ff66':'#2a3a2a'}"/><text x="72" y="105" font-size="7" fill="#888">RUN</text>
+      <circle cx="105" cy="102" r="3" fill="${fwdOn?'#ffcc00':'#3a3420'}"/><text x="112" y="105" font-size="7" fill="#888">FWD</text>
+      <circle cx="145" cy="102" r="3" fill="${revOn?'#ff6a00':'#3a2a1a'}"/><text x="152" y="105" font-size="7" fill="#888">REV</text>
+      <circle cx="80" cy="160" r="22" fill="#111" filter="url(#invShadow)"/>
+      <circle cx="80" cy="160" r="18" fill="url(#invKnobMetal)"/>
+      <line x1="80" y1="160" x2="${80+12*Math.cos(knobAngle*Math.PI/180)}" y2="${160+12*Math.sin(knobAngle*Math.PI/180)}" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      <rect x="125" y="140" width="28" height="18" rx="3" fill="#33373b" stroke="#444" data-invspeed="${c.id}" data-dir="up"/>
+      <polygon points="139,145 132,153 146,153" fill="#fff" style="pointer-events:none"/>
+      <rect x="125" y="163" width="28" height="18" rx="3" fill="#33373b" stroke="#444" data-invspeed="${c.id}" data-dir="down"/>
+      <polygon points="139,176 132,168 146,168" fill="#fff" style="pointer-events:none"/>
+      <rect x="160" y="140" width="28" height="41" rx="3" fill="#33373b" stroke="#444"/>
+      <text x="174" y="165" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle" style="pointer-events:none">SET</text>
+      <rect x="50" y="200" width="65" height="28" rx="4" fill="url(#invRunBtn)" filter="url(#invShadow)" opacity="${runOn?1:0.45}"/>
+      <text x="82" y="218" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" style="pointer-events:none">RUN</text>
+      <rect x="125" y="200" width="65" height="28" rx="4" fill="url(#invStopBtn)" filter="url(#invShadow)" opacity="${runOn?0.45:1}"/>
+      <text x="157" y="218" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" style="pointer-events:none">STOP</text>
+      <rect x="40" y="245" width="160" height="75" rx="4" fill="#181a1c" stroke="#25282c" stroke-width="1.5"/>
+      <polygon points="120,253 111,268 129,268" fill="#ffcc00"/>
+      <text x="120" y="266" font-size="10" font-weight="bold" fill="#000" text-anchor="middle">!</text>
+      <text x="120" y="283" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">POWER TERMINALS</text>
       ${terms}
     </g>`;
   }
@@ -299,8 +322,8 @@
   }
 
   function compRect(comp){
-    const widths = {power:260, button:90, contactor:235, motor:165, lamp:45, breaker:145, relay:195, estop:95, timer:155, psu24:100, selector:95, plc:100, inverter:150};
-    const heights = {power:45, button:150, contactor:180, motor:260, lamp:65, breaker:130, relay:200, estop:140, timer:140, psu24:90, selector:165, plc:175, inverter:190};
+    const widths = {power:260, button:90, contactor:235, motor:165, lamp:45, breaker:145, relay:195, estop:95, timer:155, psu24:100, selector:95, plc:100, inverter:250};
+    const heights = {power:45, button:150, contactor:180, motor:260, lamp:65, breaker:130, relay:200, estop:140, timer:140, psu24:90, selector:165, plc:175, inverter:360};
     const w = widths[comp.type]||110, h = heights[comp.type]||110;
     const yTop = comp.type==='power' ? -8 : -12;
     return {x1:comp.x-12, y1:comp.y+yTop, x2:comp.x+w, y2:comp.y+h};
@@ -427,7 +450,7 @@
     if(!deleteBadge) return '';
     const c = comps.find(x=>x.id===deleteBadge.comp);
     if(!c) return '';
-    const widths = {power:255, button:85, contactor:230, motor:160, lamp:40, breaker:140, relay:190, estop:90, timer:150, psu24:90, selector:85, plc:90, inverter:140};
+    const widths = {power:255, button:85, contactor:230, motor:160, lamp:40, breaker:140, relay:190, estop:90, timer:150, psu24:90, selector:85, plc:90, inverter:240};
     const w = widths[c.type]||100;
     const bx = c.x + w + 6, by = c.y - 4;
     return `<g class="del-badge" data-delete="${c.id}">

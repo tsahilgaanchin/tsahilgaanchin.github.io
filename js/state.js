@@ -23,9 +23,9 @@
     plc: [ {id:'L+',x:20,y:15},{id:'L-',x:70,y:15},
            {id:'I0',x:20,y:80},{id:'I1',x:70,y:80},
            {id:'Q0',x:20,y:145},{id:'QC',x:70,y:145} ],
-    inverter: [ {id:'L1',x:20,y:15},{id:'L2',x:70,y:15},{id:'L3',x:120,y:15},
-                {id:'FWD',x:20,y:90},{id:'REV',x:120,y:90},
-                {id:'U',x:20,y:165},{id:'V',x:70,y:165},{id:'W',x:120,y:165} ]
+    inverter: [ {id:'R',x:62,y:298},{id:'S',x:82,y:298},{id:'T',x:102,y:298},
+                {id:'FWD',x:45,y:18},{id:'REV',x:195,y:18},
+                {id:'U',x:148,y:298},{id:'V',x:168,y:298},{id:'W',x:188,y:298} ]
   };
 
   let comps = [], wires = [], compCounter=1, wireCounter=1;

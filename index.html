@@ -70,7 +70,7 @@
   </div>
   <div class="csim-hint">🔌 Терминалыг товшоод, нөгөө терминалыг товшиход холбогдоно (буруу/богино холболтыг зөвшөөрөхгүй, улаанаар анивчина). Эд ангиа зөөх/устгах бол дээр нь <b>удаан дараарай</b> (0.4 сек). Хоёр хуруугаараа чимхиж томруулна.</div>
   <div class="csim-canvas-wrap">
-    <svg class="csim-svg" id="csimSvg" viewBox="0 0 800 1350" preserveAspectRatio="xMidYMid meet">
+    <svg class="csim-svg" id="csimSvg" viewBox="0 0 800 1500" preserveAspectRatio="xMidYMid meet">
       <defs>
         <pattern id="csimGrid" width="26" height="26" patternUnits="userSpaceOnUse">
           <path d="M 26 0 L 0 0 0 26" fill="none" stroke="#E4E7EC" stroke-width="1"/>
@@ -125,12 +125,30 @@
           <stop offset="55%" stop-color="#E8EAED"/>
           <stop offset="100%" stop-color="#CDD1D6"/>
         </linearGradient>
+        <filter id="invShadow" x="-10%" y="-10%" width="130%" height="130%">
+          <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+        </filter>
+        <linearGradient id="invBodyBase" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2d3135"/><stop offset="50%" stop-color="#1e2022"/><stop offset="100%" stop-color="#121314"/>
+        </linearGradient>
+        <linearGradient id="invScreenGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1a261a"/><stop offset="100%" stop-color="#0a100a"/>
+        </linearGradient>
+        <linearGradient id="invKnobMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#888888"/><stop offset="50%" stop-color="#444444"/><stop offset="100%" stop-color="#222222"/>
+        </linearGradient>
+        <radialGradient id="invRunBtn" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#5cd65c"/><stop offset="70%" stop-color="#28a745"/><stop offset="100%" stop-color="#145223"/>
+        </radialGradient>
+        <radialGradient id="invStopBtn" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ff6666"/><stop offset="70%" stop-color="#dc3545"/><stop offset="100%" stop-color="#6c1d24"/>
+        </radialGradient>
         <linearGradient id="gradToggleOn" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#7DB4FF"/>
           <stop offset="100%" stop-color="#2563EB"/>
         </linearGradient>
       </defs>
-      <rect id="csimBg" width="800" height="1350" fill="url(#csimGrid)"/>
+      <rect id="csimBg" width="800" height="1500" fill="url(#csimGrid)"/>
       <g id="csimWorld">
         <g id="csimWiresLayer"></g>
         <g id="csimCompsLayer"></g>

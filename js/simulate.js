@@ -48,13 +48,13 @@
       }
       if(c.type==='inverter'){
         if(inverterRun[c.id]==='fwd'){
-          addEdge(`${c.id}:L1`, `${c.id}:U`);
-          addEdge(`${c.id}:L2`, `${c.id}:V`);
-          addEdge(`${c.id}:L3`, `${c.id}:W`);
+          addEdge(`${c.id}:R`, `${c.id}:U`);
+          addEdge(`${c.id}:S`, `${c.id}:V`);
+          addEdge(`${c.id}:T`, `${c.id}:W`);
         } else if(inverterRun[c.id]==='rev'){
-          addEdge(`${c.id}:L1`, `${c.id}:W`);
-          addEdge(`${c.id}:L2`, `${c.id}:V`);
-          addEdge(`${c.id}:L3`, `${c.id}:U`);
+          addEdge(`${c.id}:R`, `${c.id}:W`);
+          addEdge(`${c.id}:S`, `${c.id}:V`);
+          addEdge(`${c.id}:T`, `${c.id}:U`);
         }
       }
     });
