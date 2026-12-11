@@ -98,3 +98,5 @@ html, body { margin:0; padding:16px; background:#DCE0E6; font-family:-apple-syst
   .csim-report-item.error .csim-report-text { color:#B91C1C; }
   .csim-report-item.warn .csim-report-text { color:#B4680B; }
   .csim-report-item.ok .csim-report-text { color:#15803D; }
+
+  a.csim-tbtn { text-decoration:none; }

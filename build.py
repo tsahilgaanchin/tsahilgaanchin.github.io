@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-build.py — Bundles the split source (index.html + style.css + js/*.js + manifest/icons)
+build.py — Bundles the split source (simulator.html + style.css + js/*.js + manifest/icons)
 into a single self-contained circuit-sim.html file.
 
-Why: opening index.html directly via Android content:// URIs (file managers, "Open with")
+Why: opening simulator.html directly via Android content:// URIs (file managers, "Open with")
 cannot load sibling files (style.css, js/*.js) via relative paths. The bundled single file
 has everything inlined, so it works everywhere: double-click on desktop, open via any
 Android file manager, or "Add to Home screen" as an app.
@@ -25,7 +25,7 @@ def read_bin(path):
         return f.read()
 
 def build():
-    html = read('index.html')
+    html = read('simulator.html')
     body_start = html.index('<body>') + len('<body>')
     body_end = html.index('<script src=')
     body_markup = html[body_start:body_end].strip('\n')
